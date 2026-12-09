@@ -56,7 +56,8 @@ $hdc = $g.GetHdc()
 $ok = [PapierCap]::PrintWindow($h, $hdc, 2)
 $g.ReleaseHdc($hdc)
 $g.Dispose()
-$bmp.Save((Join-Path (Get-Location) $Out), [System.Drawing.Imaging.ImageFormat]::Png)
+$target = if ([System.IO.Path]::IsPathRooted($Out)) { $Out } else { Join-Path (Get-Location) $Out }
+$bmp.Save($target, [System.Drawing.Imaging.ImageFormat]::Png)
 $bmp.Dispose()
 
 Write-Output "capture=$ok ${w}x${ht} -> $Out"
