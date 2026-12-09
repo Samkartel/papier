@@ -145,7 +145,7 @@ pub fn dir_file(name: &str) -> Option<PathBuf> {
 }
 
 /// Langue du système, quand elle est visible dans l'environnement.
-/// Windows ne l'expose pas : on retombe sur l'anglais.
+/// Windows ne l'expose pas : on retombe sur le français, langue du projet.
 fn system_lang() -> Lang {
     for key in ["LANG", "LANGUAGE", "LC_ALL"] {
         if let Ok(value) = std::env::var(key) {
@@ -155,7 +155,7 @@ fn system_lang() -> Lang {
             }
         }
     }
-    Lang::En
+    Lang::Fr
 }
 
 #[cfg(test)]
