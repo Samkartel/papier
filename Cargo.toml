@@ -1,0 +1,20 @@
+[package]
+name = "papier"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Boite a outils PDF locale, gratuite, sans compte et sans internet"
+license = "MIT"
+repository = "https://github.com/Samkartel/papier"
+
+[dependencies]
+eframe = "0.32"
+lopdf = "0.48"
+rfd = "0.18"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

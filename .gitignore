@@ -1,0 +1,8 @@
+/target
+/dist
+*.pdb
+build.log
+build-done.txt
+test.log
+test-done.txt
+.DS_Store
